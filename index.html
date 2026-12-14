@@ -1,548 +1,227 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vuntria Galaxy</title>
+<title>VUNTRIA GALAXY</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
-    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #050505;
     color: white;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
     background:
-        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),
-        url("goku-background.webp") center top / cover fixed no-repeat;
-    background-color: #050505;
-    overflow-x: hidden;
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.94)),
+        url("goku-background.webp") center/cover no-repeat;
+    z-index: -1;
 }
 
-nav {
-    min-height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 7%;
-    background: rgba(0,0,0,.85);
-    border-bottom: 1px solid #551111;
-    backdrop-filter: blur(15px);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    color: #ed3333;
-}
-
-.logo span { color: white; }
-
-nav ul {
-    display: flex;
-    gap: 25px;
-    list-style: none;
-}
-
-nav a {
-    color: #ddd;
-    text-decoration: none;
-}
-
-nav a:hover { color: #ff4444; }
-
-.hero {
-    min-height: 500px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+header {
     text-align: center;
-    padding: 80px 20px;
+    padding: 65px 20px 35px;
 }
 
-.hero h1 {
-    font-size: clamp(55px,9vw,105px);
-    font-weight: 900;
-    letter-spacing: -4px;
-    background: linear-gradient(90deg,#fff,#ff7777,#d40000);
-    -webkit-background-clip: text;
-    color: transparent;
+header h1 {
+    font-size: 48px;
+    color: #ff2020;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #ff0000;
 }
 
-.hero p {
-    margin-top: 20px;
-    color: #eee;
-    font-size: 18px;
+header p {
+    color: #aaa;
+    margin-top: 12px;
 }
 
-.hero-buttons {
-    margin-top: 35px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.btn {
-    padding: 14px 25px;
-    border-radius: 12px;
+.discord {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    color: white;
+    background: #a00000;
+    border: 1px solid #ff3030;
+    border-radius: 8px;
     text-decoration: none;
-    font-weight: bold;
     transition: .3s;
 }
 
-.btn-primary {
-    color: white;
-    background: linear-gradient(135deg,#ed2929,#9d0000);
+.discord:hover {
+    background: #ff1717;
+    box-shadow: 0 0 20px red;
 }
 
-.btn-secondary {
-    color: white;
-    border: 1px solid #a33;
-    background: rgba(0,0,0,.7);
-}
-
-.btn:hover { transform: translateY(-3px); }
-
-.search-container {
-    max-width: 750px;
-    margin: -20px auto 60px;
-    padding: 0 20px;
-}
-
-#search {
-    width: 100%;
-    padding: 18px 22px;
-    border-radius: 15px;
-    border: 1px solid #713030;
-    outline: none;
-    background: rgba(0,0,0,.9);
-    color: white;
-    font-size: 16px;
-}
-
-#search::placeholder { color: #aaa; }
-
-.content {
+.container {
     max-width: 1150px;
     margin: auto;
-    padding: 0 25px 60px;
+    padding: 30px 20px;
 }
 
-.section-title {
+h2 {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
+    color: #ff3030;
+    letter-spacing: 2px;
 }
 
-.section-title h2 { font-size: 35px; }
-
-.section-title p {
-    color: #ddd;
-    margin-top: 8px;
-}
-
-.scripts {
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 22px;
 }
 
-.card, .executor-card {
+.card {
+    background: rgba(0,0,0,.88);
+    border: 1px solid #501414;
+    border-radius: 17px;
     padding: 25px;
-    border-radius: 18px;
-    background: rgba(0,0,0,.84);
-    border: 1px solid rgba(220,40,40,.4);
-    backdrop-filter: blur(12px);
     transition: .3s;
 }
 
-.card:hover, .executor-card:hover {
-    transform: translateY(-7px);
-    border-color: #ff4444;
-    box-shadow: 0 15px 40px rgba(180,0,0,.2);
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #ff2525;
+    box-shadow: 0 0 22px rgba(255,0,0,.2);
 }
 
-/* IMAGES */
-
-.card-image {
-    width: 92px;
-    height: 68px;
-    display: block;
+.card img {
+    width: 100%;
+    height: 145px;
     object-fit: contain;
-    object-position: center;
-    margin-bottom: 18px;
     border-radius: 10px;
+    margin-bottom: 18px;
 }
 
-.executor-card .card-image {
-    width: 110px;
-    height: 75px;
-    margin: 0 auto 20px;
+.card h3 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 20px;
 }
 
-.card h3, .executor-card h3 {
-    font-size: 21px;
-    margin-bottom: 10px;
+.card p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
-.card p, .executor-card p {
-    color: #ddd;
-    line-height: 1.5;
-}
-
-.tag {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: #ff9999;
-    background: rgba(200,0,0,.23);
-}
-
-.download {
+.card a {
     display: block;
     text-align: center;
-    margin-top: 20px;
-    padding: 11px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: white;
-    background: linear-gradient(135deg,#ed2929,#a00000);
-    font-weight: bold;
-    transition: .25s;
-}
-
-.download:hover {
-    filter: brightness(1.2);
-    transform: scale(1.02);
-}
-
-#about { padding-top: 40px; }
-
-.discord-section {
-    text-align: center;
-    margin: 20px auto 70px;
-    padding: 40px 20px;
-}
-
-.discord-section h2 {
-    font-size: 42px;
-    margin-bottom: 35px;
-}
-
-.discord-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.discord-card {
-    width: 300px;
-    padding: 30px;
-    background: rgba(0,0,0,.85);
-    border: 1px solid rgba(220,40,40,.4);
-    border-radius: 18px;
-}
-
-.discord-card h3 {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.discord-card p {
-    color: #ddd;
-    margin-bottom: 25px;
-}
-
-.discord-button {
-    display: inline-block;
-    padding: 13px 32px;
-    background: #b90000;
+    padding: 12px;
+    background: #850000;
+    border: 1px solid #ff3030;
+    border-radius: 7px;
     color: white;
     text-decoration: none;
-    border-radius: 10px;
-    font-weight: bold;
+    transition: .3s;
 }
 
-.executor-section {
-    max-width: 1150px;
-    margin: auto;
-    padding: 50px 25px 90px;
+.card a:hover {
+    background: #e00000;
 }
-
-.executor-card { text-align: center; }
-
-.executor-card h3 { font-size: 24px; }
-
-.executor-card .download { margin-top: 25px; }
 
 footer {
     text-align: center;
-    padding: 30px;
-    color: #bbb;
-    border-top: 1px solid rgba(220,40,40,.3);
-    background: rgba(0,0,0,.9);
+    padding: 35px 15px;
+    color: #777;
+    border-top: 1px solid #351010;
+    margin-top: 60px;
 }
 
-footer strong { color: #ff5555; }
+footer span {
+    color: #ff3030;
+}
 
-@media(max-width:700px) {
-    nav {
-        padding: 15px 20px;
-        gap: 12px;
-        flex-wrap: wrap;
+@media(max-width:600px) {
+    header h1 {
+        font-size: 32px;
     }
-
-    nav ul {
-        gap: 14px;
-        flex-wrap: wrap;
-        font-size: 13px;
-    }
-
-    .hero h1 { letter-spacing: -2px; }
-
-    .scripts { grid-template-columns: 1fr; }
-
-    .discord-card {
-        width: 100%;
-        max-width: 350px;
-    }
-
-    body { background-attachment: scroll; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+    <h1>VUNTRIA GALAXY</h1>
+    <p>Scripts • Executors • Dragon Ball Z Final Stand</p>
 
-<nav>
-    <div class="logo">
-        Vuntria / Galaxy <span>'s ScriptWeb</span>
-    </div>
+    <a class="discord"
+       href="https://come.gg/nktchbbw3d"
+       target="_blank">
+       Rejoindre le Discord
+    </a>
+</header>
 
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#scripts">Scripts</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#discord">Discord</a></li>
-        <li><a href="#executors">Executors</a></li>
-    </ul>
-</nav>
+<main class="container">
 
-<!-- HOME -->
+    <h2>🔥 SCRIPTS</h2>
 
-<section class="hero" id="home">
-    <h1>Vuntria Galaxy</h1>
-
-    <p>
-        Discover scripts, tools and resources in the Vuntria Galaxy.
-    </p>
-
-    <div class="hero-buttons">
-        <a href="#scripts" class="btn btn-primary">Explore Scripts</a>
-        <a href="#about" class="btn btn-secondary">About Vuntria</a>
-    </div>
-</section>
-
-<!-- SEARCH -->
-
-<div class="search-container">
-    <input
-        type="text"
-        id="search"
-        placeholder="🔎 Search for a script..."
-        onkeyup="searchScripts()"
-    >
-</div>
-
-<!-- SCRIPTS -->
-
-<main class="content" id="scripts">
-
-    <div class="section-title">
-        <h2>Scripts</h2>
-        <p>Browse the available Vuntria Galaxy scripts.</p>
-    </div>
-
-    <div class="scripts" id="scriptList">
-
-        <!-- AUTOBROLY -->
+    <div class="grid">
 
         <div class="card">
-            <img class="card-image"
-                 src="final-stand.webp"
-                 alt="Dragon Ball Z Final Stand">
-
+            <img src="image3.webp" alt="AutoBrolyV8">
             <h3>AutoBrolyV8</h3>
-
-            <p>Dragon Ball Z Final Stand AutoBroly :</p>
-
-            <span class="tag">Dragon Ball Z Final Stand</span>
-
-            <a href="https://raw.githubusercontent.com/VuntriaScripter/ScriptForSiteWeb/refs/heads/main/AutoBrolyV8"
-               class="download">
-                View Script
-            </a>
+            <p>Script automatique Dragon Ball Z Final Stand.</p>
+            <a href="LIEN_AUTOBROLY" target="_blank">Télécharger</a>
         </div>
 
-        <!-- AUTO BUY SENSU -->
-
         <div class="card">
-            <img class="card-image"
-                 src="final-stand.webp"
-                 alt="Dragon Ball Z Final Stand">
-
-            <h3>Auto Buy Sensu</h3>
-
-            <p>Dragon Ball Z Final Stand Auto Buy Sensu :</p>
-
-            <span class="tag">Dragon Ball Z Final Stand</span>
-
-            <a href="https://raw.githubusercontent.com/VuntriaScripter/ScriptForSiteWeb/refs/heads/main/BLK_Galaxy%20AutoBuy%20Sensu"
-               class="download">
-                View Script
-            </a>
+            <img src="image3.webp" alt="Auto Buy Sensu">
+            <h3>Auto Buy Sensu V2 </h3>
+            <p>Automatisation de l'achat des Sensu.</p>
+            <a href="LIEN_SENSU" target="_blank">Télécharger</a>
         </div>
 
-        <!-- HOOD WARS -->
-
         <div class="card">
-            <img class="card-image"
-                 src="hood-wars.webp"
-                 alt="Hood Wars">
-
-            <h3>Hood Wars ( Is a beta )</h3>
-
-            <p>Aimbot , Esp , Silent AIM :</p>
-
-            <span class="tag">Hood Wars</span>
-
-            <a href="https://raw.githubusercontent.com/VuntriaScripter/ScriptForSiteWeb/refs/heads/main/HoodWars%20Script"
-               class="download">
-                View Script
-            </a>
+            <img src="image4.webp" alt="Hood Wars">
+            <h3>Hood Wars</h3>
+            <p>Scripts et fonctionnalités Hood Wars.</p>
+            <a href="LIEN_HOODWARS" target="_blank">Télécharger</a>
         </div>
 
     </div>
+
+    <h2 style="margin-top:60px;">⚡ EXECUTORS</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="image1.webp" alt="Xeno">
+            <h3>Xeno Executor</h3>
+            <p>Executor Roblox.</p>
+            <a href="https://www.xeno.onl/download/"
+               target="_blank">Télécharger</a>
+        </div>
+
+        <div class="card">
+            <img src="image2.webp" alt="Real Executor">
+            <h3>Real Executor</h3>
+            <p>Executor Roblox.</p>
+            <a href="https://projectreal.gg/download"
+               target="_blank">Télécharger</a>
+        </div>
+
+    </div>
+
 </main>
 
-<!-- ABOUT -->
-
-<section class="content" id="about">
-    <div class="section-title">
-        <h2>About VuntriaScript</h2>
-        <p>VuntriaScript is a futuristic script hub.</p>
-    </div>
-</section>
-
-<!-- DISCORD -->
-
-<section class="discord-section" id="discord">
-    <h2>Discord</h2>
-
-    <div class="discord-container">
-        <div class="discord-card">
-            <h3>My Server</h3>
-            <p>Join my Discord server!</p>
-
-            <a href="https://discord.gg/bN6VPuaPpU"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="discord-button">
-                Click Here
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- EXECUTORS -->
-
-<section class="executor-section" id="executors">
-
-    <div class="section-title">
-        <h2>Executors</h2>
-        <p>Executor information and official websites.</p>
-    </div>
-
-    <div class="scripts">
-
-        <!-- REAL EXECUTOR -->
-
-        <div class="executor-card">
-            <img class="card-image"
-                 src="real-executor.webp"
-                 alt="Real Executor">
-
-            <h3>Real Executor</h3>
-
-            <p>Official Real Executor website.</p>
-
-            <span class="tag">Real Executor</span>
-
-            <a href="https://projectreal.gg/download"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="download">
-                Official Website
-            </a>
-        </div>
-
-        <!-- XENO -->
-
-        <div class="executor-card">
-            <img class="card-image"
-                 src="xeno.webp"
-                 alt="Xeno">
-
-            <h3>Xeno</h3>
-
-            <p>Official Xeno website.</p>
-
-            <span class="tag">Xeno</span>
-
-            <a href="https://www.xeno.onl/download/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="download">
-                Official Website
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- FOOTER -->
-
 <footer>
-    © 2026 <strong>VuntriaScript</strong>
+    © 2026 <span>VUNTRIA GALAXY</span> — Tous droits réservés.
 </footer>
-
-<!-- SEARCH SCRIPT -->
-
-<script>
-function searchScripts() {
-    const input = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-    document.querySelectorAll("#scriptList .card").forEach(card => {
-        card.style.display =
-            card.innerText.toLowerCase().includes(input) ? "" : "none";
-    });
-}
-</script>
 
 </body>
 </html>
